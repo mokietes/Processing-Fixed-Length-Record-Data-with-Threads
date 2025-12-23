@@ -1,0 +1,10 @@
+FIRSTNAME=mekonnen
+LASTNAME=tesfazien
+
+ROOTNAME=$(LASTNAME)_$(FIRSTNAME)_HW
+HW=4
+FOPTION=_main
+
+# RUNOPTIONS
+RUNOPTIONS=Law5K.dat header.txt 1 police_district BAYVIEW MISSION
+
