@@ -12,3 +12,14 @@
 25: call_type_original_notes
 10: call_type_final
 25: call_type_final_desc
+25: call_type_final_notes
+5: priority_original
+5: priority_final
+35: agency
+10: disposition
+5: onview_flag
+10: sensitive_call
+85: intersection_name
+10: intersection_id
+30: intersection_point
+5: supervisor_district
