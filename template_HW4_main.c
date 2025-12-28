@@ -19,3 +19,12 @@
 #include <unistd.h>
 #include <pthread.h>
 
+
+
+int main (int argc, char *argv[])
+    {
+    //***TO DO***  Look at arguments, initialize application
+
+    //**************************************************************
+    // DO NOT CHANGE THIS BLOCK
+    //Time stamp start
