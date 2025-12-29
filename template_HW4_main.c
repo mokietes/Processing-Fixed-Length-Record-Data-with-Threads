@@ -40,3 +40,25 @@ int main (int argc, char *argv[])
 
 
 
+
+
+
+    // ***TO DO *** Display Data
+
+
+
+
+
+
+    //**************************************************************
+    // DO NOT CHANGE THIS BLOCK
+    //Clock output
+    clock_gettime(CLOCK_REALTIME, &endTime);
+    time_t sec = endTime.tv_sec - startTime.tv_sec;
+    long n_sec = endTime.tv_nsec - startTime.tv_nsec;
+    if (endTime.tv_nsec < startTime.tv_nsec)
+        {
+        --sec;
+        n_sec = n_sec + 1000000000L;
+        }
+
