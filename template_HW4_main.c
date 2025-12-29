@@ -28,3 +28,15 @@ int main (int argc, char *argv[])
     //**************************************************************
     // DO NOT CHANGE THIS BLOCK
     //Time stamp start
+    struct timespec startTime;
+    struct timespec endTime;
+
+    clock_gettime(CLOCK_REALTIME, &startTime);
+    //**************************************************************
+    
+    // *** TO DO ***  start your thread processing
+    //                wait for the threads to finish
+
+
+
+
