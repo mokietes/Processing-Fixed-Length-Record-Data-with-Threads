@@ -62,3 +62,10 @@ int main (int argc, char *argv[])
         n_sec = n_sec + 1000000000L;
         }
 
+    printf("Total Time was %ld.%09ld seconds\n", sec, n_sec);
+    //**************************************************************
+
+
+    // ***TO DO *** cleanup
+    }
+
