@@ -1,0 +1,17 @@
+/**************************************************************
+* Class::  CSC-415-01 Summer 2025
+* Name:: Mekonnen Tesfazien
+* Student ID:: 923676946
+* GitHub-Name:: mokietes
+* Project:: Assignment 4 – Processing FLR Data with Threads
+*
+* File:: tesfazien_mekonnen_HW4_main.c
+*
+* Description::
+* This program implements a multithreaded C program that reads fixed-length 
+* emergency call records from a binary file, extracts datetime and category 
+* fields, computes time differences (dispatch delay, travel time, response time), 
+* and calculates statistical summaries (mean, median, quartiles, IQR, stddev, etc.) 
+* grouped by call type and region (neighborhood or police district).
+**************************************************************/
+#define _GNU_SOURCE
