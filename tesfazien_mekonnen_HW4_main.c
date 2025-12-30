@@ -15,3 +15,19 @@
 * grouped by call type and region (neighborhood or police district).
 **************************************************************/
 #define _GNU_SOURCE
+
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+// TODO:
+#include <time.h>
+
+#include <unistd.h>
+#include <pthread.h>
+#include <string.h>
+#include <ctype.h>
+
