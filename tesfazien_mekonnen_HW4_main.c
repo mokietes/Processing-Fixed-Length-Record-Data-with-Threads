@@ -31,3 +31,9 @@
 #include <string.h>
 #include <ctype.h>
 
+
+#define MAX_FIELD_NAME_SIZE     (100)
+#define MAX_NAME_SIZE           (100)
+#define MAX_RECORD_SIZE         (1024)
+#define MAX_THREADS             (10)
+
