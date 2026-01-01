@@ -37,3 +37,21 @@
 #define MAX_RECORD_SIZE         (1024)
 #define MAX_THREADS             (10)
 
+//Data structure for storing header file
+typedef struct 
+{
+    int     width;  //characters field takes up
+    char    name[MAX_FIELD_NAME_SIZE]; //field names
+} HeaderField;
+
+//Holds all field definishins
+typedef struct
+{
+    int             length; // number of fields
+    HeaderField**   fields; // array of field pointers
+
+    int             recordLength; // total size of one record
+
+    int             capacity; //for resizing
+} Header;
+
