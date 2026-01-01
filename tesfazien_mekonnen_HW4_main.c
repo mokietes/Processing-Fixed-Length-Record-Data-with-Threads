@@ -55,3 +55,23 @@ typedef struct
     int             capacity; //for resizing
 } Header;
 
+//To store data and time 
+typedef struct {
+    time_t  t;  //convert timestamp
+    char    buffer[MAX_NAME_SIZE];   //original string  
+} DateTime;
+
+//One police call recording with its field
+typedef struct {
+    char*           callType;
+    char            callTypeFinalDesc[MAX_NAME_SIZE];
+    char            callTypeOriginalDesc[MAX_NAME_SIZE];
+    char            analysisNeighborhood[MAX_NAME_SIZE];
+    char            policeDistrict[MAX_NAME_SIZE];
+    DateTime        dispatchDatetime;
+    DateTime        receivedDatetime;
+    DateTime        onsceneDatetime;
+    DateTime        enrouteDatetime;
+    long timeDt[3];  //Calculate time difference  in sec
+} Record;
+
