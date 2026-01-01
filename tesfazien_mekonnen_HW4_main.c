@@ -75,3 +75,17 @@ typedef struct {
     long timeDt[3];  //Calculate time difference  in sec
 } Record;
 
+typedef struct {
+    int    count; // how many data points
+    double min; // smallest value
+    double max; // largest value  
+    double median; // middle value when sorted
+    double q1; // first quartile (25%)
+    double q3; // third quartile (75%)
+    double iqr; // interquartile range (q3-q1)
+    double lb; // lower bound for outliers
+    double ub; // upper bound for outliers
+    double mean;   // average
+    double stddev;  // standard deviation
+} Stats;
+
