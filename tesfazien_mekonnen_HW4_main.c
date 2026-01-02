@@ -84,6 +84,20 @@ void printErrorAndExit(char* message) {
 void dateTimeInitialize(DateTime* dt) {
     struct tm tm = {0};
 
+    // Parse the string
+    if (strptime(dt->buffer, "%m/%d/%Y %I:%M:%S %p", &tm) == NULL) {
+        printErrorAndExit("dateTimeInitialize: strptime failed");
+    }
+
+    tm.tm_isdst = -1;
+    dt->t = mktime(&tm);
+}
+
+Record* recordCreate() {
+    Record* record = (Record*) malloc(sizeof(Record));
+    return record;
+}
+
 typedef struct {
     int    count; // how many data points
     double min; // smallest value
