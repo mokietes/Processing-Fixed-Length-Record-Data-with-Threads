@@ -75,6 +75,15 @@ typedef struct {
     long timeDt[3];  //Calculate time difference  in sec
 } Record;
 
+//Function to print error and exit - For debug
+void printErrorAndExit(char* message) {
+    fprintf(stderr, "Error: %s\n", message);
+    exit(EXIT_FAILURE);
+}
+//Function to create time/date init
+void dateTimeInitialize(DateTime* dt) {
+    struct tm tm = {0};
+
 typedef struct {
     int    count; // how many data points
     double min; // smallest value
