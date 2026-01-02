@@ -98,6 +98,21 @@ Record* recordCreate() {
     return record;
 }
 
+//Function to print records
+void recordPrint(Record* record) {
+    printf("Record\n");
+    printf("callType = %s\n", record->callType);
+    printf("callTypeFinalDesc = %s\n", record->callTypeFinalDesc);
+    printf("callTypeOriginalDesc = %s\n", record->callTypeOriginalDesc);
+    printf("analysisNeighborhood = %s\n", record->analysisNeighborhood);
+    printf("policeDistrict = %s\n", record->policeDistrict);
+    printf("dispatchDatetime = %s -> %ld\n", record->dispatchDatetime.buffer, record->dispatchDatetime.t);
+    printf("receivedDatetime = %s -> %ld\n", record->receivedDatetime.buffer, record->receivedDatetime.t);
+    printf("onsceneDatetime = %s  -> %ld\n", record->onsceneDatetime.buffer, record->onsceneDatetime.t);
+    printf("enrouteDatetime = %s  -> %ld\n", record->enrouteDatetime.buffer, record->enrouteDatetime.t);
+    printf("\n");
+}
+
 typedef struct {
     int    count; // how many data points
     double min; // smallest value
