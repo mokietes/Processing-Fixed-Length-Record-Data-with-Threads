@@ -121,6 +121,15 @@ typedef struct {
     int         capacity;
 } CallType;
 
+//The main group to hold multiple call
+typedef struct {
+    CallType**      callTypes;
+    CallType        total;
+    int             length;
+    int             capacity;
+} Group;
+
+//Holding stat results for the data
 typedef struct {
     int    count; // how many data points
     double min; // smallest value
