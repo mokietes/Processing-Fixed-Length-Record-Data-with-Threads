@@ -113,6 +113,14 @@ void recordPrint(Record* record) {
     printf("\n");
 }
 
+//Group records by calltype
+typedef struct {
+    const char* callType;
+    Record**    records;
+    int         length;
+    int         capacity;
+} CallType;
+
 typedef struct {
     int    count; // how many data points
     double min; // smallest value
