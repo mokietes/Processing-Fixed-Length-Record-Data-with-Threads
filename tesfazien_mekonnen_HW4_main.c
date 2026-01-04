@@ -159,3 +159,10 @@ int compare_double(const void* a, const void* b) {
     return 0;
 }
 
+//Calculate all stat for a group record
+Stats calculateStats(CallType* callType, int dtIndex) {
+    double* dts = (double*) malloc(sizeof(double) * callType->length);
+    for (int i = 0; i < callType->length; i++) {
+        dts[i] = callType->records[i]->timeDt[dtIndex];
+    }
+
