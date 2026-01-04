@@ -144,3 +144,18 @@ typedef struct {
     double stddev;  // standard deviation
 } Stats;
 
+//Function I used to compare numbers for sorting
+int compare_double(const void* a, const void* b) {
+
+    double da = (*(double*)a);
+    double db = (*(double*)b);
+
+    if (da < db) {
+        return -1;
+    }
+    if (da > db) {
+        return 1;
+    }
+    return 0;
+}
+
