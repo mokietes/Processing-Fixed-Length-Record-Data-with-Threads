@@ -184,3 +184,7 @@ void groupPrint(Group* group) {
     printf("\n");
 }
 
+Group           total;  //stats for all record
+Group           region1; // stat for first area
+Group           region2; //stat for second area
+
