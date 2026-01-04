@@ -175,3 +175,12 @@ Stats calculateStats(CallType* callType, int dtIndex) {
     stats.min = dts[0];  // first after sorting
     stats.max = dts[n - 1]; // last after sorting
 
+//Function to print group
+void groupPrint(Group* group) {
+    printf("===GROUP===\n");
+    for (int i = 0; i < group->length; i++) {
+        callTypePrint(group->callTypes[i]);
+    }
+    printf("\n");
+}
+
