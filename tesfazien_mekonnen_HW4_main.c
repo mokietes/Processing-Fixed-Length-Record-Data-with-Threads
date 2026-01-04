@@ -188,3 +188,14 @@ Group           total;  //stats for all record
 Group           region1; // stat for first area
 Group           region2; //stat for second area
 
+  //***TO DO***  Look at arguments, initialize application
+
+  //**************************************************************
+  // DO NOT CHANGE THIS BLOCK
+  //Time stamp start
+  struct timespec startTime;
+  struct timespec endTime;
+
+  clock_gettime(CLOCK_REALTIME, &startTime);
+  //**************************************************************
+  
