@@ -166,3 +166,12 @@ Stats calculateStats(CallType* callType, int dtIndex) {
         dts[i] = callType->records[i]->timeDt[dtIndex];
     }
 
+    int n = callType->length;
+
+    qsort(dts, n, sizeof(double), compare_double); // sort the numbers
+
+    Stats stats;
+    stats.count = n;
+    stats.min = dts[0];  // first after sorting
+    stats.max = dts[n - 1]; // last after sorting
+
