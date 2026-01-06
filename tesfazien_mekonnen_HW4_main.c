@@ -222,3 +222,14 @@ Group           region2; //stat for second area
   clock_gettime(CLOCK_REALTIME, &startTime);
   //**************************************************************
   
+      //After waiting for all threads to finsih this will combine them.
+      for (int i = 0; i < numThreads; i++) {
+          pthread_join(threads[i], NULL);
+      }
+
+      // *** TO DO ***  start your thread processing
+      //                wait for the threads to finish
+
+
+      // ***TO DO *** Display Data
+    
