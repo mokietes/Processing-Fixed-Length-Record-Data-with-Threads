@@ -188,6 +188,16 @@ Stats calculateStats(CallType* callType, int dtIndex) {
     else
         stats.q1 = dts[middle / 2]; 
 
+
+//Functon used to call types of records
+void callTypePrint(CallType* callType) {
+    printf("CallType = %s\n", callType->callType);
+    for (int i = 0; i < callType->length; i++) {
+        recordPrint(callType->records[i]);
+    }
+    printf("\n\n");
+}
+
 //Function to print group
 void groupPrint(Group* group) {
     printf("===GROUP===\n");
