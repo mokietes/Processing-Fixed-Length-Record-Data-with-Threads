@@ -175,6 +175,19 @@ Stats calculateStats(CallType* callType, int dtIndex) {
     stats.min = dts[0];  // first after sorting
     stats.max = dts[n - 1]; // last after sorting
 
+    // Calculate median 
+    if (n % 2 == 0)
+        stats.median = (dts[n/2 - 1] + dts[n/2]) / 2.0;
+    else
+        stats.median = dts[n/2];
+    
+    // Calculate quartiles
+    int middle = n / 2;
+    if (middle % 2 == 0)
+        stats.q1 = (dts[middle / 2 - 1] + dts[middle / 2]) / 2.0;
+    else
+        stats.q1 = dts[middle / 2]; 
+
 //Function to print group
 void groupPrint(Group* group) {
     printf("===GROUP===\n");
