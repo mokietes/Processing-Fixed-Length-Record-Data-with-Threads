@@ -188,6 +188,19 @@ Stats calculateStats(CallType* callType, int dtIndex) {
     else
         stats.q1 = dts[middle / 2]; 
 
+    int upperStart = (n % 2 == 0) ? middle : middle + 1;
+    int upperLength = n - upperStart;
+    if (upperLength % 2 == 0)
+        stats.q3 = (dts[upperStart + upperLength / 2 - 1] + dts[upperStart + upperLength / 2]) / 2.0;
+    else
+        stats.q3 = dts[upperStart + upperLength / 2];
+
+    stats.iqr = stats.q3 - stats.q1;
+
+    // Calculate outlier bounds
+    stats.lb = fmax(stats.min, stats.q1 - 1.5 * stats.iqr);
+    stats.ub = fmin(stats.max, stats.q3 + 1.5 * stats.iqr);
+
 
 //Functon used to call types of records
 void callTypePrint(CallType* callType) {
