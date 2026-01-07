@@ -224,6 +224,15 @@ Group           total;  //stats for all record
 Group           region1; // stat for first area
 Group           region2; //stat for second area
 
+pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER; //Safery for thread 
+
+//Define functions to use
+Header*         headerCreate();
+Header*         headerLoad(const char* filename);
+void            headerInsertField(Header* header, HeaderField* field);
+void            headerFree(Header* header);
+HeaderField*    headerFieldCreate();
+
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
