@@ -244,6 +244,14 @@ HeaderField*    headerFieldCreate();
   clock_gettime(CLOCK_REALTIME, &startTime);
   //**************************************************************
   
+    // Get the line from the command line
+  const char* dataFilename = argv[1]; //filename
+  const char* filename = argv[2];  // header name
+  int numThreads = atoi(argv[3]);  // number of threads
+  const char* subField = argv[4];    // field to group by
+  const char* subFieldName1 = argv[5];  // first region
+  const char* subFieldName2 = argv[6];  //second regin
+
       //After waiting for all threads to finsih this will combine them.
       for (int i = 0; i < numThreads; i++) {
           pthread_join(threads[i], NULL);
