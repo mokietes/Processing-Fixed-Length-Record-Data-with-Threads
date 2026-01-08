@@ -208,6 +208,13 @@ Stats calculateStats(CallType* callType, int dtIndex) {
     stats.mean = sum / n;    
 
     // Calculate standard deviation
+    double square_diff = 0.0;
+    for (int i = 0; i < n; i++)
+        square_diff += (dts[i] - stats.mean) * (dts[i] - stats.mean);
+    stats.stddev = sqrt(square_diff / n);
+
+    return stats;
+}
 
 //Functon used to call types of records
 void callTypePrint(CallType* callType) {
