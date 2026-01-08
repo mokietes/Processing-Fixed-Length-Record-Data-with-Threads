@@ -201,6 +201,13 @@ Stats calculateStats(CallType* callType, int dtIndex) {
     stats.lb = fmax(stats.min, stats.q1 - 1.5 * stats.iqr);
     stats.ub = fmin(stats.max, stats.q3 + 1.5 * stats.iqr);
 
+    // Calculate average
+    double sum = 0.0;
+    for (int i = 0; i < n; i++)
+        sum += dts[i];
+    stats.mean = sum / n;    
+
+    // Calculate standard deviation
 
 //Functon used to call types of records
 void callTypePrint(CallType* callType) {
