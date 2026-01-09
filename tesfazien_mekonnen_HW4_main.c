@@ -247,6 +247,19 @@ void            headerInsertField(Header* header, HeaderField* field);
 void            headerFree(Header* header);
 HeaderField*    headerFieldCreate();
 
+//Function to get file size
+long getFileSize(const char* filename) {
+    int fd = open(filename, O_RDONLY);
+    if (fd < 0) {
+        printErrorAndExit("getFileSize - Cannot open the file");
+    }
+    struct stat st;
+    if (fstat(fd, &st) < 0) {
+        printErrorAndExit("getFileSize: cannot perform fstat");
+    }
+    close(fd);
+    return st.st_size;
+}
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
