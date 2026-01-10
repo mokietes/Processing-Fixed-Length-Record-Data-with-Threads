@@ -280,6 +280,18 @@ long getFileSize(const char* filename) {
     close(fd);
     return st.st_size;
 }
+
+//Function used as main for each thread run
+void* thread_routine(void* arg) {
+    ThreadArg* p = (ThreadArg*) arg;
+    
+    // Open the data file
+    int handle = open(p->dataFileName, O_RDONLY);
+    if (handle == -1) {
+        printErrorAndExit("cannot open data file");
+    }
+
+    char buffer[MAX_RECORD_SIZE];
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
