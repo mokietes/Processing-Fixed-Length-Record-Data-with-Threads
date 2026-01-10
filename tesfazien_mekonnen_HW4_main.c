@@ -253,6 +253,20 @@ void  readFieldFromRecordBuffer(const char* recordBuffer, const char* fieldName,
     // First get the offset of the field from the header
     int found = 0;
     int offset = 0;
+    for (int i = 0; i < header->length; i++) {
+        if (strcmp(header->fields[i]->name, fieldName) == 0) {
+            found = 1;
+            break;
+        }
+        offset += header->fields[i]->width;
+    }
+    if (!found) {
+        printErrorAndExit("Cannot find the required field in the header");
+    }
+
+    strcpy(destination, recordBuffer + offset);
+}
+
 //Function to get file size
 long getFileSize(const char* filename) {
     int fd = open(filename, O_RDONLY);
