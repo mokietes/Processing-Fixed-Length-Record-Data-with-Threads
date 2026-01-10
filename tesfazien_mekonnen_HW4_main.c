@@ -247,6 +247,12 @@ void            headerInsertField(Header* header, HeaderField* field);
 void            headerFree(Header* header);
 HeaderField*    headerFieldCreate();
 
+//Function for reading field from record buffer
+void  readFieldFromRecordBuffer(const char* recordBuffer, const char* fieldName, const Header* header, char* destination) {
+    
+    // First get the offset of the field from the header
+    int found = 0;
+    int offset = 0;
 //Function to get file size
 long getFileSize(const char* filename) {
     int fd = open(filename, O_RDONLY);
