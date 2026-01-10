@@ -322,3 +322,13 @@ void* thread_routine(void* arg) {
 
       // ***TO DO *** Display Data
     
+      //Display the result
+      const char* dtName1 = "Dispatch Time - Received Time";
+      const char* dtName2 = "OnScene Time - Enroute Time";
+      const char* dtName3 = "OnScene Time - Received Time";
+
+      //print the status of overall data
+      calculateStatsAndPrint("Total", dtName1, &total, 0);
+      calculateStatsAndPrint("Total", dtName2, &total, 1);
+      calculateStatsAndPrint("Total", dtName3, &total, 2);
+
