@@ -247,6 +247,10 @@ void            headerInsertField(Header* header, HeaderField* field);
 void            headerFree(Header* header);
 HeaderField*    headerFieldCreate();
 
+void            printErrorAndExit(char* message);
+char*           readLine(int fileHandle, int* returnLineLength, int* returnEOF);
+char*           trimWhiteSpacesInPlace(char *buffer);
+
 //Function for reading field from record buffer
 void  readFieldFromRecordBuffer(const char* recordBuffer, const char* fieldName, const Header* header, char* destination) {
     
