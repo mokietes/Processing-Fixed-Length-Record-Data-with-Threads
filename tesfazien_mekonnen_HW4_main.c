@@ -234,6 +234,17 @@ void groupPrint(Group* group) {
     printf("\n");
 }
 
+//Argument passed to each thread 
+typedef struct {
+    const char*     dataFileName;  // name of data file
+    const Header*   header; // field
+    int             startIndex; // first record to process
+    int             endIndex; // last record to process
+    const char*     subField; // field to filter by
+    const char*     subFieldValue1; // first region name
+    const char*     subFieldValue2; // second region name
+} ThreadArg;
+
 Group           total;  //stats for all record
 Group           region1; // stat for first area
 Group           region2; //stat for second area
