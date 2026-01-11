@@ -347,3 +347,8 @@ void* thread_routine(void* arg) {
       calculateStatsAndPrint("Total", dtName2, &total, 1);
       calculateStatsAndPrint("Total", dtName3, &total, 2);
 
+      //print the first region stat
+      calculateStatsAndPrint(subFieldName1, dtName1, &region1, 0);
+      calculateStatsAndPrint(subFieldName1, dtName2, &region1, 1);
+      calculateStatsAndPrint(subFieldName1, dtName3, &region1, 2);
+
