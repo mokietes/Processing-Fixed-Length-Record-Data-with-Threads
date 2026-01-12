@@ -367,3 +367,22 @@ void* thread_routine(void* arg) {
       calculateStatsAndPrint(subFieldName1, dtName2, &region1, 1);
       calculateStatsAndPrint(subFieldName1, dtName3, &region1, 2);
 
+      //**************************************************************
+      // DO NOT CHANGE THIS BLOCK
+      //Clock output
+      clock_gettime(CLOCK_REALTIME, &endTime);
+      time_t sec = endTime.tv_sec - startTime.tv_sec;
+      long n_sec = endTime.tv_nsec - startTime.tv_nsec;
+      if (endTime.tv_nsec < startTime.tv_nsec)
+          {
+          --sec;
+          n_sec = n_sec + 1000000000L;
+          }
+
+      printf("Total Time was %ld.%09ld seconds\n", sec, n_sec);
+      //**************************************************************
+
+
+      // ***TO DO *** cleanup
+}
+
