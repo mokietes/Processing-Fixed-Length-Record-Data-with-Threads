@@ -234,6 +234,21 @@ void groupPrint(Group* group) {
     printf("\n");
 }
 
+//Function to allocate memory for the record called
+void callTypeInsert(CallType* callType, Record *record) {
+    if (callType->length >= callType->capacity) {
+        int newCapacity = callType->capacity;
+        if (newCapacity)
+            newCapacity *= 2;
+        else
+            newCapacity = 1;
+        callType->capacity = newCapacity;
+        callType->records = (Record**) realloc(callType->records, sizeof(Record*) * newCapacity);
+    }
+    callType->records[callType->length] = record;
+    callType->length += 1;
+}
+
 //Argument passed to each thread 
 typedef struct {
     const char*     dataFileName;  // name of data file
