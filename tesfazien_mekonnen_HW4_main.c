@@ -249,6 +249,19 @@ void callTypeInsert(CallType* callType, Record *record) {
     callType->length += 1;
 }
 
+//Function used to group record in which will be insterted into threads
+void groupInsert(Group* group, Record* record) {
+    // Insert into total
+    callTypeInsert(&group->total, record);
+    
+    // First find if the call type exists in the group
+    for (int i = 0; i < group->length; i++) {
+        if (strcmp(group->callTypes[i]->callType, record->callType) == 0) {
+            callTypeInsert(group->callTypes[i], record);
+            return;
+        }
+    }
+
 //Argument passed to each thread 
 typedef struct {
     const char*     dataFileName;  // name of data file
