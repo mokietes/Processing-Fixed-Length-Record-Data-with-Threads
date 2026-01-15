@@ -335,6 +335,12 @@ void* thread_routine(void* arg) {
     }
 
     char buffer[MAX_RECORD_SIZE];
+        // Change data and time into strings to actual time stamp
+        dateTimeInitialize(&record->dispatchDatetime);
+        dateTimeInitialize(&record->receivedDatetime);
+        dateTimeInitialize(&record->onsceneDatetime);
+        dateTimeInitialize(&record->enrouteDatetime);
+
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
