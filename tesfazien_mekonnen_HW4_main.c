@@ -341,6 +341,11 @@ void* thread_routine(void* arg) {
         dateTimeInitialize(&record->onsceneDatetime);
         dateTimeInitialize(&record->enrouteDatetime);
 
+        // Process the time difference that is needed
+        record->timeDt[0] = record->dispatchDatetime.t - record->receivedDatetime.t;
+        record->timeDt[1] = record->onsceneDatetime.t - record->enrouteDatetime.t;
+        record->timeDt[2] = record->onsceneDatetime.t - record->receivedDatetime.t;
+        
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
