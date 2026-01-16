@@ -373,6 +373,17 @@ void* thread_routine(void* arg) {
   const char* subFieldName1 = argv[5];  // first region
   const char* subFieldName2 = argv[6];  //second regin
 
+  
+  // Load header to calculate records and findout the file size
+  Header* header = headerLoad(filename);
+  long dataFileSize = getFileSize(dataFilename);
+  int numRecord = dataFileSize / header->recordLength;
+  
+  //Seting up threads
+  pthread_t threads[MAX_THREADS];
+  ThreadArg args[MAX_THREADS];
+  int recordsPerThread = numRecord / numThreads;
+
       //After waiting for all threads to finsih this will combine them.
       for (int i = 0; i < numThreads; i++) {
           pthread_join(threads[i], NULL);
