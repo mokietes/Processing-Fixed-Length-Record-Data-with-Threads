@@ -262,6 +262,14 @@ void groupInsert(Group* group, Record* record) {
         }
     }
 
+    // Create a new Calltype for this
+    CallType* callType = (CallType*) malloc(sizeof(CallType));
+    callType->callType = record->callType;
+    callType->capacity = 0;
+    callType->length = 0;
+    callType->records = 0;
+    callTypeInsert(callType, record);
+
 //Argument passed to each thread 
 typedef struct {
     const char*     dataFileName;  // name of data file
