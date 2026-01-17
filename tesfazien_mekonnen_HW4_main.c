@@ -426,6 +426,11 @@ void* thread_routine(void* arg) {
       calculateStatsAndPrint(subFieldName1, dtName2, &region1, 1);
       calculateStatsAndPrint(subFieldName1, dtName3, &region1, 2);
 
+      //Print the stat of second region
+      calculateStatsAndPrint(subFieldName2, dtName1, &region2, 0);
+      calculateStatsAndPrint(subFieldName2, dtName2, &region2, 1);
+      calculateStatsAndPrint(subFieldName2, dtName3, &region2, 2);
+
       //**************************************************************
       // DO NOT CHANGE THIS BLOCK
       //Clock output
