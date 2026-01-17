@@ -278,6 +278,14 @@ void groupInsert(Group* group, Record* record) {
         else
             newCapacity = 1;
         
+        group->callTypes = (CallType**)realloc(group->callTypes, sizeof(CallType*) * newCapacity);
+        group->capacity = newCapacity;
+    }
+
+    group->callTypes[group->length] = callType;
+    group->length += 1;
+}
+
 //Argument passed to each thread 
 typedef struct {
     const char*     dataFileName;  // name of data file
