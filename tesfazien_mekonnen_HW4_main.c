@@ -270,6 +270,14 @@ void groupInsert(Group* group, Record* record) {
     callType->records = 0;
     callTypeInsert(callType, record);
 
+    // Insert this callType into group
+    if (group->length >= group->capacity) {
+        int newCapacity = group->capacity;
+        if (newCapacity)
+            newCapacity *= 2;
+        else
+            newCapacity = 1;
+        
 //Argument passed to each thread 
 typedef struct {
     const char*     dataFileName;  // name of data file
