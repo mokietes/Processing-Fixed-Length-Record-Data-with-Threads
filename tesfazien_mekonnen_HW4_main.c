@@ -450,3 +450,13 @@ void* thread_routine(void* arg) {
       // ***TO DO *** cleanup
 }
 
+//Crate a new  header structure
+Header* headerCreate() {
+
+    Header* header = (Header*) malloc(sizeof(Header));
+    header->length = 0;
+    header->fields = NULL;
+    header->capacity = 0;
+
+    return header;
+}
