@@ -460,3 +460,9 @@ Header* headerCreate() {
 
     return header;
 }
+//This function will read the header file and create its structure
+Header* headerLoad(const char* filename) {
+    int handle = open(filename, O_RDONLY);
+    if (handle == -1) {
+        printErrorAndExit("readHeader: Cannot open file");
+    }
