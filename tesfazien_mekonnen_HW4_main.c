@@ -460,6 +460,14 @@ Header* headerCreate() {
 
     return header;
 }
+
+// Creates a new header field with default values
+HeaderField* headerFieldCreate() {
+    HeaderField* field = (HeaderField*) malloc(sizeof(HeaderField));
+    field->width = 0;
+    field->name[0] = '\0';
+}
+
 //This function will read the header file and create its structure
 Header* headerLoad(const char* filename) {
     int handle = open(filename, O_RDONLY);
