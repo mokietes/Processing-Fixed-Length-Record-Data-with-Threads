@@ -359,6 +359,19 @@ void* thread_routine(void* arg) {
     }
 
     char buffer[MAX_RECORD_SIZE];
+
+    //This loop will process each record assigned to its thread
+    for (int i = p->startIndex; i <= p->endIndex; i++) {
+        // Calculate where this record is in the file
+        //This will find the offset 
+        off_t offset = (off_t) ((long)i * p->header->recordLength);
+
+        //Read one record from file 
+        ssize_t nBytes = pread(handle, buffer, p->header->recordLength, offset);
+        if (nBytes != p->header->recordLength) {
+            printErrorAndExit("pread did not read whole record");
+        }
+
         // Change data and time into strings to actual time stamp
         dateTimeInitialize(&record->dispatchDatetime);
         dateTimeInitialize(&record->receivedDatetime);
