@@ -487,3 +487,14 @@ Header* headerLoad(const char* filename) {
     if (handle == -1) {
         printErrorAndExit("readHeader: Cannot open file");
     }
+
+//This function will clear memory used in header
+void headerFree(Header* header) {
+    for (int i = 0; i < header->length; i++) {
+        free(header->fields[i]);
+    }
+    free(header->fields);
+    //free header itself
+    free(header);
+}
+
