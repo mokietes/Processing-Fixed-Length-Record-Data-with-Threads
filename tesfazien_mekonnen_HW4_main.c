@@ -498,3 +498,15 @@ void headerFree(Header* header) {
     free(header);
 }
 
+
+/**
+ * Reads a line from the file handle and returns it.
+ * The length of the line is saved into returnLineLength. 
+ * To differentiate between zero length lines and 
+ * no more lines in file parameter returnEOF is set to 1 to denote no more lines in the file, 
+ * and returnEOF is set to 0, if there is still more data in the file.
+ */
+char* readLine(int fileHandle, int* returnLineLength, int* returnEOF) {
+
+    char* buffer = NULL;
+    int   bufferCapacity = 0;
