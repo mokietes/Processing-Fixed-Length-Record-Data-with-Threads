@@ -372,6 +372,16 @@ void* thread_routine(void* arg) {
             printErrorAndExit("pread did not read whole record");
         }
 
+        // Extract the fields from the record
+        Record* record = recordCreate();
+        readFieldFromRecordBuffer(buffer, "call_type_final_desc", p->header, record->callTypeFinalDesc);
+        readFieldFromRecordBuffer(buffer, "call_type_original_desc", p->header, record->callTypeOriginalDesc);
+        readFieldFromRecordBuffer(buffer, "dispatch_datetime", p->header, record->dispatchDatetime.buffer);
+        readFieldFromRecordBuffer(buffer, "received_datetime", p->header, record->receivedDatetime.buffer);
+        readFieldFromRecordBuffer(buffer, "onscene_datetime", p->header, record->onsceneDatetime.buffer);
+        readFieldFromRecordBuffer(buffer, "enroute_datetime", p->header, record->enrouteDatetime.buffer);
+        readFieldFromRecordBuffer(buffer, "analysis_neighborhood", p->header, record->analysisNeighborhood);
+        readFieldFromRecordBuffer(buffer, "police_district", p->header, record->policeDistrict);
         // Change data and time into strings to actual time stamp
         dateTimeInitialize(&record->dispatchDatetime);
         dateTimeInitialize(&record->receivedDatetime);
