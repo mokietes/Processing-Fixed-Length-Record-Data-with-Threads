@@ -382,6 +382,15 @@ void* thread_routine(void* arg) {
         readFieldFromRecordBuffer(buffer, "enroute_datetime", p->header, record->enrouteDatetime.buffer);
         readFieldFromRecordBuffer(buffer, "analysis_neighborhood", p->header, record->analysisNeighborhood);
         readFieldFromRecordBuffer(buffer, "police_district", p->header, record->policeDistrict);
+        
+        //Find calltypefinaldesc and if not available will pick calltypeoriginalDesc
+        if (strlen(record->callTypeFinalDesc)) {
+            record->callType = record->callTypeFinalDesc;
+        }
+        else {
+            record->callType = record->callTypeOriginalDesc;
+        }
+
         // Change data and time into strings to actual time stamp
         dateTimeInitialize(&record->dispatchDatetime);
         dateTimeInitialize(&record->receivedDatetime);
