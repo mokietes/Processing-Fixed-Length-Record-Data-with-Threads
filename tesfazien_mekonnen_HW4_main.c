@@ -391,6 +391,17 @@ void* thread_routine(void* arg) {
             record->callType = record->callTypeOriginalDesc;
         }
 
+        //If data is missing or not available the record will be skipped
+        if (!strlen(record->dispatchDatetime.buffer) 
+            || !strlen(record->receivedDatetime.buffer)
+            || !strlen(record->onsceneDatetime.buffer)
+            || !strlen(record->enrouteDatetime.buffer)
+            || !strlen(record->callType)) {
+
+            
+            continue;
+        }
+
         // Change data and time into strings to actual time stamp
         dateTimeInitialize(&record->dispatchDatetime);
         dateTimeInitialize(&record->receivedDatetime);
