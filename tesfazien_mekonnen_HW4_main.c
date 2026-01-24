@@ -443,6 +443,16 @@ void* thread_routine(void* arg) {
   ThreadArg args[MAX_THREADS];
   int recordsPerThread = numRecord / numThreads;
 
+  //create a loop to start the number of threads
+  //The treads will divide the process if more than one thread
+    for (int i = 0; i < numThreads; i++) {
+
+        int thisRecordLength = recordsPerThread;
+
+        //The last thread will get te left record
+        if (i == numThreads - 1) {
+            thisRecordLength += numRecord % numThreads;
+        }
       //After waiting for all threads to finsih this will combine them.
       for (int i = 0; i < numThreads; i++) {
           pthread_join(threads[i], NULL);
