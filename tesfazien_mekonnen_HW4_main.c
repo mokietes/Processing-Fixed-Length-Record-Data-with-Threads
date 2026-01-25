@@ -532,6 +532,13 @@ Header* headerLoad(const char* filename) {
         printErrorAndExit("readHeader: Cannot open file");
     }
 
+    Header* header = headerCreate();
+
+    char*   line = NULL;
+    int     lineLength = 0;
+    int     eof = 0;
+    int     recordLength = 0;
+
 //Function to add field to header
 void headerInsertField(Header* header, HeaderField* field) {
     //Check if more space in field array
