@@ -413,6 +413,10 @@ void* thread_routine(void* arg) {
         record->timeDt[1] = record->onsceneDatetime.t - record->enrouteDatetime.t;
         record->timeDt[2] = record->onsceneDatetime.t - record->receivedDatetime.t;
         
+        // Now push the record to total and its specific region group
+        // Use lock because multiple threads are writing same varibale
+        pthread_mutex_lock(&lock);
+
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
