@@ -532,6 +532,17 @@ Header* headerLoad(const char* filename) {
         printErrorAndExit("readHeader: Cannot open file");
     }
 
+//Function to add field to header
+void headerInsertField(Header* header, HeaderField* field) {
+    //Check if more space in field array
+    if (header->length >= header->capacity) {
+        int newCapacity = header->capacity;
+        if (newCapacity <= 0) {
+            newCapacity = 1;  //start with space for 1 field
+        }
+        else {
+            newCapacity *= 2;
+        }
 //This function will clear memory used in header
 void headerFree(Header* header) {
     for (int i = 0; i < header->length; i++) {
