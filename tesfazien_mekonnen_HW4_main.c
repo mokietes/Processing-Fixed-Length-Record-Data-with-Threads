@@ -462,6 +462,15 @@ void* thread_routine(void* arg) {
         int startIndex = i * recordsPerThread;
         int endIndex = startIndex + thisRecordLength - 1;
 
+        //Setting up the arguments for the threads
+        args[i].dataFileName = dataFilename;
+        args[i].header = header;
+        args[i].startIndex = startIndex;
+        args[i].endIndex = endIndex;
+        args[i].subField = subField;
+        args[i].subFieldValue1 = subFieldName1;
+        args[i].subFieldValue2 = subFieldName2;
+
       //After waiting for all threads to finsih this will combine them.
       for (int i = 0; i < numThreads; i++) {
           pthread_join(threads[i], NULL);
