@@ -457,6 +457,11 @@ void* thread_routine(void* arg) {
         if (i == numThreads - 1) {
             thisRecordLength += numRecord % numThreads;
         }
+        
+        //calculate which part of the records the thread will process
+        int startIndex = i * recordsPerThread;
+        int endIndex = startIndex + thisRecordLength - 1;
+
       //After waiting for all threads to finsih this will combine them.
       for (int i = 0; i < numThreads; i++) {
           pthread_join(threads[i], NULL);
