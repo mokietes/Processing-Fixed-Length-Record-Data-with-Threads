@@ -427,6 +427,15 @@ void* thread_routine(void* arg) {
                 groupInsert(&region2, record);
             }
         }
+        else if (strcmp(p->subField, "police_district") == 0) {
+            if (strcmp(p->subFieldValue1, record->policeDistrict) == 0) {
+                groupInsert(&region1, record);
+            }
+            if (strcmp(p->subFieldValue2, record->policeDistrict) == 0) {
+                groupInsert(&region2, record);
+            }
+        }
+
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
