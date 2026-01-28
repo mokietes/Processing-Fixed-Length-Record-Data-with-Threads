@@ -417,6 +417,16 @@ void* thread_routine(void* arg) {
         // Use lock because multiple threads are writing same varibale
         pthread_mutex_lock(&lock);
 
+        //Add specific region if it match
+        groupInsert(&total, record);
+        if (strcmp(p->subField, "analysis_neighborhood") == 0) {
+            if (strcmp(p->subFieldValue1, record->analysisNeighborhood) == 0) {
+                groupInsert(&region1, record);
+            }
+            if (strcmp(p->subFieldValue2, record->analysisNeighborhood) == 0) {
+                groupInsert(&region2, record);
+            }
+        }
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
