@@ -436,6 +436,14 @@ void* thread_routine(void* arg) {
             }
         }
 
+        //remove the lock 
+        pthread_mutex_unlock(&lock);
+    }
+
+    close(handle);
+    return NULL;
+}
+
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
