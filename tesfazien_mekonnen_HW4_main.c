@@ -624,3 +624,11 @@ char* trimWhiteSpacesInPlace(char *buffer) {
             break;
         }
     }
+
+    int lastIndex = (int)strlen(buffer) - 1;
+    while (lastIndex >= 0) {
+        char lastCharacter = buffer[lastIndex];
+        if (isspace(lastCharacter)) {
+            buffer[lastIndex] = '\0';  // replace space with end-of-string
+            lastIndex -= 1;
+        }
