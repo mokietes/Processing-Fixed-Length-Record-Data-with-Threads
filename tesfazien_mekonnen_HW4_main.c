@@ -632,3 +632,10 @@ char* trimWhiteSpacesInPlace(char *buffer) {
             buffer[lastIndex] = '\0';  // replace space with end-of-string
             lastIndex -= 1;
         }
+        else {
+            break;    
+        }
+    }
+    
+    return buffer;
+}
