@@ -624,6 +624,12 @@ char* readLine(int fileHandle, int* returnLineLength, int* returnEOF) {
             printErrorAndExit("readLine: failed to read a byte from the file");
         }
 
+        //Stop when hit new line or EOF
+        if (nBytes == 0 || tmp == '\n') {
+            *returnEOF = (bufferLength == 0 && nBytes == 0);
+            break;
+        }
+
 
     *returnLineLength = bufferLength;
     return buffer;
