@@ -613,6 +613,16 @@ char* readLine(int fileHandle, int* returnLineLength, int* returnEOF) {
 
     char* buffer = NULL;
     int   bufferCapacity = 0;
+    int   bufferLength = 0;
+
+    while (1) {
+
+        // Read a character (1 byte) from the file.
+        char tmp = 0;
+        ssize_t nBytes = read(fileHandle, &tmp, 1);
+        if (nBytes == -1) {
+            printErrorAndExit("readLine: failed to read a byte from the file");
+        }
 
 
     *returnLineLength = bufferLength;
