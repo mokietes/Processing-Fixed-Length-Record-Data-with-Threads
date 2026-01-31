@@ -613,6 +613,12 @@ char* readLine(int fileHandle, int* returnLineLength, int* returnEOF) {
 
     char* buffer = NULL;
     int   bufferCapacity = 0;
+
+
+    *returnLineLength = bufferLength;
+    return buffer;
+}
+
 // Removes spaces and tabs from beginning and end of a string
 char* trimWhiteSpacesInPlace(char *buffer) {
 
