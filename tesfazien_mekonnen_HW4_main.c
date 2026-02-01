@@ -600,6 +600,11 @@ void headerInsertField(Header* header, HeaderField* field) {
         header->fields = fields;
         header->capacity = newCapacity;
     }
+    //Adds new field at end
+    header->fields[header->length] = field;
+    header->length += 1;
+}
+
 //This function will clear memory used in header
 void headerFree(Header* header) {
     for (int i = 0; i < header->length; i++) {
