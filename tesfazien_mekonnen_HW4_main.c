@@ -591,6 +591,15 @@ void headerInsertField(Header* header, HeaderField* field) {
         else {
             newCapacity *= 2;
         }
+
+        HeaderField** fields = (HeaderField**) realloc(header->fields, sizeof(HeaderField*) * newCapacity);
+        if (!fields) {
+            printErrorAndExit("headerInsertField: failed to perform a realloc");
+        }
+
+        header->fields = fields;
+        header->capacity = newCapacity;
+    }
 //This function will clear memory used in header
 void headerFree(Header* header) {
     for (int i = 0; i < header->length; i++) {
