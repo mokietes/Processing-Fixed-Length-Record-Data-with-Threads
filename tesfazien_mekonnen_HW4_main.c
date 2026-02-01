@@ -644,6 +644,22 @@ char* readLine(int fileHandle, int* returnLineLength, int* returnEOF) {
             break;
         }
 
+        // Check if there is a space to push this new character into the buffer.
+        // Incase the buffer capacity is exhausted, will double the size of the buffer. 
+        if (bufferLength + 1 >= bufferCapacity) {
+            if (bufferCapacity) {
+                bufferCapacity *= 2;
+            }
+            else {
+                bufferCapacity = 2;
+            }
+
+            buffer = realloc(buffer, bufferCapacity);
+            if (!buffer) {
+                printErrorAndExit("Failed toperform a realloc");
+            }
+        }
+
 
     *returnLineLength = bufferLength;
     return buffer;
