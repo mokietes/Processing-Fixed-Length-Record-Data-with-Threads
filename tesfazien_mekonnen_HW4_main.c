@@ -671,6 +671,12 @@ char* readLine(int fileHandle, int* returnLineLength, int* returnEOF) {
             }
         }
 
+        // add the character into the buffer.
+        buffer[bufferLength] = tmp;
+        bufferLength += 1;
+        buffer[bufferLength] = '\0';
+    }
+
 
     *returnLineLength = bufferLength;
     return buffer;
