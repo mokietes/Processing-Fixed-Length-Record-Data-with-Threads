@@ -580,6 +580,17 @@ Header* headerLoad(const char* filename) {
     int     eof = 0;
     int     recordLength = 0;
 
+    while (1) {
+        
+        line = readLine(handle, &lineLength, &eof);
+
+        if (eof) {
+            break; // reached end of file
+        }
+
+        if (!lineLength) {
+            continue;  // skip empty lines
+        }
 //Function to add field to header
 void headerInsertField(Header* header, HeaderField* field) {
     //Check if more space in field array
