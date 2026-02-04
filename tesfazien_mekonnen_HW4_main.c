@@ -599,6 +599,13 @@ Header* headerLoad(const char* filename) {
         if (!lineLength) {
             continue;  // skip empty lines
         }
+
+    header->recordLength = recordLength; //Save total record
+
+    close(handle);
+    return header;
+}
+
 //Function to add field to header
 void headerInsertField(Header* header, HeaderField* field) {
     //Check if more space in field array
