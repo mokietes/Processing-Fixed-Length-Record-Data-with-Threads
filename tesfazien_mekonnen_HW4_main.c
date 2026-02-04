@@ -506,6 +506,10 @@ void calculateStatsAndPrint(const char* tableName1, const char* tableName2, Grou
         args[i].subFieldValue1 = subFieldName1;
         args[i].subFieldValue2 = subFieldName2;
 
+        //Start the thread 
+        pthread_create(&threads[i], NULL, thread_routine, &args[i]);
+
+    }
       //After waiting for all threads to finsih this will combine them.
       for (int i = 0; i < numThreads; i++) {
           pthread_join(threads[i], NULL);
