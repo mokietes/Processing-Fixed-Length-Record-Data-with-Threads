@@ -444,6 +444,14 @@ void* thread_routine(void* arg) {
     return NULL;
 }
 
+//Function that will format the final print of the group of record and stat
+void calculateStatsAndPrint(const char* tableName1, const char* tableName2, Group* group, int timeDtIndex) {
+
+    printf("%s    -    %s\n\n", tableName1, tableName2);
+
+    printf("%25s |  %s |  %s |  %s  |  %s  |  %s |   %s  |   %s  |   %s  |   %s  |   %s  |   %s \n", 
+        "Call Type", "count", "min", "LB", "Q1", "med", "mean", "Q3", "UB", "max", "IQR", "stddev");
+
   //***TO DO***  Look at arguments, initialize application
 
   //**************************************************************
