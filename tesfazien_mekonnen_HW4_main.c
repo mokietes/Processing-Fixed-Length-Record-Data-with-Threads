@@ -604,6 +604,9 @@ Header* headerLoad(const char* filename) {
             continue;  // skip empty lines
         }
 
+        free(line);
+    }
+
     header->recordLength = recordLength; //Save total record
 
     close(handle);
