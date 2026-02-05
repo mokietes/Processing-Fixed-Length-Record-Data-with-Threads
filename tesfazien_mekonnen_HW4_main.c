@@ -604,6 +604,14 @@ Header* headerLoad(const char* filename) {
             continue;  // skip empty lines
         }
 
+        // A line in header file is of format <width>: <name>
+        char* width = strtok(line, ":");
+        char* name = strtok(NULL, "");
+        
+        // Trim whitespaces from width and name 
+        width = trimWhiteSpacesInPlace(width);
+        name = trimWhiteSpacesInPlace(name);
+
         free(line);
     }
 
