@@ -612,6 +612,16 @@ Header* headerLoad(const char* filename) {
         width = trimWhiteSpacesInPlace(width);
         name = trimWhiteSpacesInPlace(name);
 
+        // Create a header field 
+        HeaderField* field = headerFieldCreate();
+        field->width = atoi(width);
+        strcpy(field->name, name);
+
+        recordLength += field->width;
+
+        // Insert field into header
+        headerInsertField(header, field);
+
         free(line);
     }
 
