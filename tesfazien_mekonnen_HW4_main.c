@@ -452,6 +452,8 @@ void calculateStatsAndPrint(const char* tableName1, const char* tableName2, Grou
     printf("%25s |  %s |  %s |  %s  |  %s  |  %s |   %s  |   %s  |   %s  |   %s  |   %s  |   %s \n", 
         "Call Type", "count", "min", "LB", "Q1", "med", "mean", "Q3", "UB", "max", "IQR", "stddev");
 
+    printf("\n\n");
+}
 
 
 int main (int argc, char *argv[])
