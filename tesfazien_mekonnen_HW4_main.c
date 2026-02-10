@@ -465,6 +465,11 @@ void calculateStatsAndPrint(const char* tableName1, const char* tableName2, Grou
     for (int i = 0; i < group->length; i++) {
         Stats stats = calculateStats(group->callTypes[i], timeDtIndex);
 
+        printf("%25s | %7d| %5d| %5d| %5d| %5d| %8.2f| %6d| %6d| %7d| %7d| %9.2f\n",
+            group->callTypes[i]->callType, stats.count, (int) stats.min, (int) stats.lb, (int) stats.q1, (int) stats.median, stats.mean, (int) stats.q3, (int) stats.ub, (int)stats.max, (int) stats.iqr, stats.stddev);
+     
+    }
+
     printf("\n\n");
 }
 
