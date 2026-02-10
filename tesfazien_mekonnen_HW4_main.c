@@ -458,6 +458,13 @@ void calculateStatsAndPrint(const char* tableName1, const char* tableName2, Grou
             "TOTAL", total.count, (int) total.min, (int) total.lb, (int) total.q1, (int) total.median, total.mean, (int) total.q3, (int) total.ub, (int)total.max, (int) total.iqr, total.stddev);    
     }
     else {
+        printf("%25s | %7d| %5d| %5d| %5d| %5d| %8.2f| %6d| %6d| %7d| %7d| %9.2f\n",
+            "TOTAL", 0, 0, 0, 0, 0, 0.0, 0, 0, 0, 0, 0.0);    
+    }
+
+    for (int i = 0; i < group->length; i++) {
+        Stats stats = calculateStats(group->callTypes[i], timeDtIndex);
+
     printf("\n\n");
 }
 
